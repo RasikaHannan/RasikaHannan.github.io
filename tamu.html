@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pembuat link tamu · Rasikah & Hannan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#FBF8F4;--cream:#F1E5D5;--champ:#E3CBA8;--rose-d:#8F5560;--gold:#A57A3A;--ink:#2F2421;--soft:#6F5A52}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.55 "Cormorant Garamond",Georgia,serif}
+main{max-width:640px;margin:0 auto;padding:32px 18px 60px}
+h1{font:400 46px/1.1 "Great Vibes",cursive;color:var(--rose-d);margin:0 0 6px;text-align:center}
+p.lead{text-align:center;color:var(--soft);margin:0 0 24px}
+label{display:block;font-weight:600;margin:16px 0 6px}
+textarea,input{width:100%;font:16px/1.5 system-ui,sans-serif;padding:12px;border:1px solid var(--champ);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:140px}
+.hint{font-size:15px;color:var(--soft);font-style:italic}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button,.wa{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer;text-decoration:none}
+button.line{background:transparent;color:var(--gold)}
+#out{display:grid;gap:12px;margin-top:24px}
+.it{background:#fff;border:1px solid var(--champ);border-radius:14px;padding:14px}
+.it b{font-size:19px}
+.it code{display:block;font-size:13px;color:var(--soft);overflow-wrap:anywhere;margin:4px 0 10px}
+.it .row{margin-top:0}
+.wa{background:#2E7D5B;border-color:#2E7D5B}
+</style>
+</head>
+<body>
+<main>
+  <h1>Link untuk Tamu</h1>
+  <p class="lead">Halaman ini untuk Anda saja. Tulis nama tamu, lalu salin atau kirim link-nya lewat WhatsApp.</p>
+
+  <label for="names">Nama tamu (satu nama per baris)</label>
+  <textarea id="names" placeholder="Bapak Ahmad Fauzi&#10;Ibu Siti Aminah sekeluarga&#10;Ustadz Abdullah"></textarea>
+
+  <label for="msg">Pesan WhatsApp</label>
+  <textarea id="msg"></textarea>
+  <div class="hint">{nama} diganti nama tamu, {link} diganti link undangan.</div>
+
+  <div class="row">
+    <button type="button" id="buat">Buat link</button>
+    <button type="button" class="line" id="salinSemua">Salin semua</button>
+  </div>
+  <div id="out"></div>
+</main>
+<script>
+{
+const BASE = new URL("./", location.href).href;
+const $ = id => document.getElementById(id);
+const DEF = `Assalamu'alaikum warahmatullahi wabarakatuh.
+
+Kepada Yth. {nama}
+
+Dengan memohon rahmat dan ridha Allah ﷻ, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada acara pernikahan kami:
+
+Muhammad Rasikah Salman Karim & Hannan Azka Dzakiyyah
+Sabtu, 20 Maret 2027
+Ispi Hotel Cikarang Festival
+
+Informasi lengkap:
+{link}
+
+Jazakumullahu khairan.
+Wassalamu'alaikum warahmatullahi wabarakatuh.`;
+try { $("names").value = localStorage.getItem("tamu-nama") || ""; $("msg").value = localStorage.getItem("tamu-pesan") || DEF; } catch (e) { $("msg").value = DEF; }
+const link = n => BASE + "?to=" + encodeURIComponent(n).replace(/%20/g, "+");
+const teks = n => $("msg").value.replaceAll("{nama}", n).replaceAll("{link}", link(n));
+let list = [];
+function buat() {
+  list = $("names").value.split("\n").map(x => x.trim()).filter(Boolean);
+  try { localStorage.setItem("tamu-nama", $("names").value); localStorage.setItem("tamu-pesan", $("msg").value); } catch (e) {}
+  const out = $("out"); out.textContent = "";
+  list.forEach(n => {
+    const d = document.createElement("div"); d.className = "it";
+    const b = document.createElement("b"); b.textContent = n;
+    const c = document.createElement("code"); c.textContent = link(n);
+    const r = document.createElement("div"); r.className = "row";
+    const cp = document.createElement("button"); cp.type = "button"; cp.className = "line"; cp.textContent = "Salin pesan";
+    cp.onclick = async () => { try { await navigator.clipboard.writeText(teks(n)); cp.textContent = "Tersalin ✓"; } catch (e) { cp.textContent = "Gagal menyalin"; } setTimeout(() => cp.textContent = "Salin pesan", 2000); };
+    const wa = document.createElement("a"); wa.className = "wa"; wa.target = "_blank"; wa.rel = "noopener"; wa.textContent = "Kirim WhatsApp";
+    wa.href = "https://wa.me/?text=" + encodeURIComponent(teks(n));
+    r.append(cp, wa); d.append(b, c, r); out.append(d);
+  });
+}
+$("buat").onclick = buat;
+$("salinSemua").onclick = async e => {
+  if (!list.length) buat();
+  const t = list.map(n => n + "\n" + link(n)).join("\n\n");
+  try { await navigator.clipboard.writeText(t); e.target.textContent = "Tersalin ✓"; } catch (err) { e.target.textContent = "Gagal menyalin"; }
+  setTimeout(() => e.target.textContent = "Salin semua", 2000);
+};
+}
+</script>
+</body>
+</html>
