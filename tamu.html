@@ -4,53 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Pembuat link tamu · Rasikah & Hannan</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<title>Daftar tamu · Rasikah & Hannan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-:root{--ivory:#FBF8F4;--cream:#F1E5D5;--champ:#E3CBA8;--rose-d:#8F5560;--gold:#A57A3A;--ink:#2F2421;--soft:#6F5A52}
+:root{--ivory:#FBF8F4;--cream:#EFE6DD;--champ:#E3D3C1;--plum:#6B3A4F;--gold:#8A6D42;--ink:#2F2328;--soft:#6E5D62;--wa:#2E7D5B}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.55 "Cormorant Garamond",Georgia,serif}
-main{max-width:640px;margin:0 auto;padding:32px 18px 60px}
-h1{font:400 46px/1.1 "Great Vibes",cursive;color:var(--rose-d);margin:0 0 6px;text-align:center}
-p.lead{text-align:center;color:var(--soft);margin:0 0 24px}
-label{display:block;font-weight:600;margin:16px 0 6px}
-textarea,input{width:100%;font:16px/1.5 system-ui,sans-serif;padding:12px;border:1px solid var(--champ);border-radius:10px;background:#fff;color:var(--ink)}
-textarea{min-height:140px}
-.hint{font-size:15px;color:var(--soft);font-style:italic}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-button,.wa{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer;text-decoration:none}
-button.line{background:transparent;color:var(--gold)}
-#out{display:grid;gap:12px;margin-top:24px}
-.it{background:#fff;border:1px solid var(--champ);border-radius:14px;padding:14px}
-.it b{font-size:19px}
-.it code{display:block;font-size:13px;color:var(--soft);overflow-wrap:anywhere;margin:4px 0 10px}
-.it .row{margin-top:0}
-.wa{background:#2E7D5B;border-color:#2E7D5B}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ivory);color:var(--ink);font:18px/1.5 "Cormorant Garamond",Georgia,serif}
+main{max-width:680px;margin:0 auto;padding:28px 16px 90px}
+h1{font:400 44px/1.15 "Pinyon Script",cursive;color:var(--plum);margin:0;text-align:center}
+.lead{text-align:center;color:var(--soft);margin:2px 0 20px}
+label{display:block;font-weight:600;margin:0 0 6px}
+textarea,input{width:100%;font:16px/1.5 system-ui,sans-serif;padding:11px 13px;border:1px solid var(--champ);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:112px;resize:vertical}
+.hint{font-size:16px;color:var(--soft);font-style:italic;margin-top:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+button,.wa{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--plum);background:var(--plum);color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer;text-decoration:none}
+button.line{background:transparent;color:var(--plum)}
+button.del{border-color:transparent;background:transparent;color:var(--soft);padding:8px 10px;font-weight:500}
+.wa{background:var(--wa);border-color:var(--wa)}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:26px 0 12px}
+.sum button{display:block;min-height:72px;border-radius:14px;border-color:var(--champ);background:#fff;color:var(--soft);font:500 15px system-ui,sans-serif;padding:8px 4px}
+.sum b{display:block;font:600 30px/1.1 "Cormorant Garamond",serif;color:var(--plum)}
+.sum button[aria-pressed=true]{border-color:var(--plum);background:var(--cream);color:var(--ink)}
+details{margin-top:18px;border:1px solid var(--champ);border-radius:12px;background:#fff;padding:0 14px}
+summary{padding:12px 0;font-weight:600;cursor:pointer}
+details textarea{min-height:260px}details .row{margin-bottom:14px}
+#out{display:grid;gap:10px;margin-top:14px}
+.it{background:#fff;border:1px solid var(--champ);border-radius:14px;padding:13px 14px}
+.it.ok{background:#F3F8F4;border-color:#BFD9CA}
+.it b{font-size:21px;line-height:1.25;overflow-wrap:anywhere}
+.st{font:500 14px system-ui,sans-serif;color:var(--soft)}
+.it.ok .st{color:var(--wa)}
+.empty{text-align:center;color:var(--soft);font-style:italic;padding:22px 0}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);padding:8px 10px 8px 18px;border-radius:999px;background:var(--ink);color:#fff;font:500 15px system-ui,sans-serif}
+#toast button{min-height:36px;background:#fff;color:var(--ink);border:0}
 </style>
 </head>
 <body>
 <main>
-  <h1>Link untuk Tamu</h1>
-  <p class="lead">Halaman ini untuk Anda saja. Tulis nama tamu, lalu salin atau kirim link-nya lewat WhatsApp.</p>
+  <h1>Daftar Tamu</h1>
+  <p class="lead">Halaman ini untuk Anda saja. Jangan dibagikan kepada tamu.</p>
 
-  <label for="names">Nama tamu (satu nama per baris)</label>
-  <textarea id="names" placeholder="Bapak Ahmad Fauzi&#10;Ibu Siti Aminah sekeluarga&#10;Ustadz Abdullah"></textarea>
+  <label for="names">Tambah tamu (satu nama per baris)</label>
+  <textarea id="names" placeholder="Bapak H. Ahmad Fauzi, S.Pd. & Keluarga&#10;Ustadz Abdullah&#10;Ibu Siti Aminah sekeluarga"></textarea>
+  <div class="hint">Bisa ditempel langsung dari satu kolom Excel atau Google Sheets.</div>
+  <div class="row"><button type="button" id="tambah">Tambahkan</button></div>
 
-  <label for="msg">Pesan WhatsApp</label>
-  <textarea id="msg"></textarea>
-  <div class="hint">{nama} diganti nama tamu, {link} diganti link undangan.</div>
-
-  <div class="row">
-    <button type="button" id="buat">Buat link</button>
-    <button type="button" class="line" id="salinSemua">Salin semua</button>
+  <div class="sum" role="group" aria-label="Saring daftar">
+    <button type="button" data-f="semua" aria-pressed="true"><b id="nA">0</b>Semua</button>
+    <button type="button" data-f="belum" aria-pressed="false"><b id="nB">0</b>Belum dikirim</button>
+    <button type="button" data-f="sudah" aria-pressed="false"><b id="nS">0</b>Sudah dikirim</button>
   </div>
+  <input type="search" id="cari" placeholder="Cari nama tamu" aria-label="Cari nama tamu">
   <div id="out"></div>
+
+  <details>
+    <summary>Ubah pesan WhatsApp</summary>
+    <textarea id="msg" aria-label="Pesan WhatsApp"></textarea>
+    <div class="hint">{nama} diganti nama tamu, {link} diganti link undangan.</div>
+    <div class="row"><button type="button" class="line" id="awal">Kembalikan pesan awal</button></div>
+  </details>
+  <details>
+    <summary>Cadangkan daftar</summary>
+    <p style="margin:0 0 4px">Daftar ini hanya tersimpan di browser ini. Salin, lalu tempel di Google Sheets atau catatan. Untuk memulihkannya, tempel kembali di kotak Tambah tamu.</p>
+    <div class="row"><button type="button" class="line" id="salin">Salin daftar</button></div>
+  </details>
 </main>
+<div id="toast" role="status" hidden><span></span><button type="button">Urungkan</button></div>
 <script>
 {
-const BASE = new URL("./", location.href).href;
 const $ = id => document.getElementById(id);
-const DEF = `Assalamu'alaikum warahmatullahi wabarakatuh.
+const BASE = new URL("./", location.href).href;
+const LAMA = `Assalamu'alaikum warahmatullahi wabarakatuh.
 
 Kepada Yth. {nama}
 
@@ -65,33 +92,73 @@ Informasi lengkap:
 
 Jazakumullahu khairan.
 Wassalamu'alaikum warahmatullahi wabarakatuh.`;
-try { $("names").value = localStorage.getItem("tamu-nama") || ""; $("msg").value = localStorage.getItem("tamu-pesan") || DEF; } catch (e) { $("msg").value = DEF; }
+const DEF = LAMA.replace("Sabtu, 20 Maret 2027\n", "Sabtu, 20 Maret 2027\nWalimah pukul 10.30–13.00 WIB\n").replace("pada acara pernikahan kami", "pada walimah pernikahan kami");
+const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const set = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+
+let list = [], saring = "semua", timer = 0;
+try { list = JSON.parse(get("tamu-daftar") || "[]"); } catch (e) { list = []; }
+const pesan = get("tamu-pesan");
+$("msg").value = pesan && pesan !== LAMA ? pesan : DEF;
 const link = n => BASE + "?to=" + encodeURIComponent(n).replace(/%20/g, "+");
-const teks = n => $("msg").value.replaceAll("{nama}", n).replaceAll("{link}", link(n));
-let list = [];
-function buat() {
-  list = $("names").value.split("\n").map(x => x.trim()).filter(Boolean);
-  try { localStorage.setItem("tamu-nama", $("names").value); localStorage.setItem("tamu-pesan", $("msg").value); } catch (e) {}
-  const out = $("out"); out.textContent = "";
-  list.forEach(n => {
-    const d = document.createElement("div"); d.className = "it";
-    const b = document.createElement("b"); b.textContent = n;
-    const c = document.createElement("code"); c.textContent = link(n);
-    const r = document.createElement("div"); r.className = "row";
-    const cp = document.createElement("button"); cp.type = "button"; cp.className = "line"; cp.textContent = "Salin pesan";
-    cp.onclick = async () => { try { await navigator.clipboard.writeText(teks(n)); cp.textContent = "Tersalin ✓"; } catch (e) { cp.textContent = "Gagal menyalin"; } setTimeout(() => cp.textContent = "Salin pesan", 2000); };
-    const wa = document.createElement("a"); wa.className = "wa"; wa.target = "_blank"; wa.rel = "noopener"; wa.textContent = "Kirim WhatsApp";
-    wa.href = "https://wa.me/?text=" + encodeURIComponent(teks(n));
-    r.append(cp, wa); d.append(b, c, r); out.append(d);
+const teks = n => $("msg").value.replaceAll("{nama}", () => n).replaceAll("{link}", () => link(n));
+const simpan = () => { if (!set("tamu-daftar", JSON.stringify(list))) info("Daftar tidak bisa disimpan di browser ini"); };
+
+function info(t, urung) {
+  const T = $("toast"); T.hidden = false; T.firstElementChild.textContent = t;
+  const b = T.lastElementChild; b.hidden = !urung; b.onclick = () => { T.hidden = true; urung(); };
+  clearTimeout(timer); timer = setTimeout(() => { T.hidden = true; }, urung ? 7000 : 3000);
+}
+async function salin(t, ok) { try { await navigator.clipboard.writeText(t); info(ok); return true; } catch (e) { info("Gagal menyalin"); return false; } }
+
+/* Menerima nama biasa, atau hasil "Salin daftar": nama <tab> status <tab> link */
+function tambah(raw) {
+  const ada = new Map(list.map(x => [x.n.toLowerCase(), x])); let baru = 0, ganda = 0;
+  raw.split(/\r?\n/).forEach(r => {
+    const [a, st = ""] = r.split("\t"), n = a.trim().replace(/\s+/g, " ").slice(0, 60);
+    if (!n || (n === "Nama" && st === "Status")) return;
+    if (ada.has(n.toLowerCase())) { ganda++; return; }
+    const x = { n, s: /^sudah/i.test(st.trim()) ? Date.now() : 0 };
+    list.push(x); ada.set(n.toLowerCase(), x); baru++;
+  });
+  return [baru, ganda];
+}
+function el(tag, cls, t) { const e = document.createElement(tag); if (cls) e.className = cls; if (t) e.textContent = t; return e; }
+function tampil() {
+  const S = list.filter(x => x.s).length;
+  $("nA").textContent = list.length; $("nS").textContent = S; $("nB").textContent = list.length - S;
+  const q = $("cari").value.trim().toLowerCase(), out = $("out"); out.textContent = "";
+  $("cari").hidden = list.length < 6;
+  const L = list.filter(x => (saring === "semua" || (saring === "sudah") === !!x.s) && x.n.toLowerCase().includes(q));
+  if (!L.length) { out.append(el("div", "empty", list.length ? "Tidak ada tamu di bagian ini." : "Belum ada tamu. Tulis namanya di atas.")); return; }
+  L.forEach(x => {
+    const d = el("div", "it" + (x.s ? " ok" : ""));
+    d.append(el("b", "", x.n), el("div", "st", x.s ? "✓ Ditandai sudah dikirim, " + new Date(x.s).toLocaleDateString("id-ID", { day: "numeric", month: "long" }) : "Belum dikirim"));
+    const r = el("div", "row"), wa = el("a", "wa", x.s ? "Kirim lagi" : "Kirim WhatsApp");
+    wa.target = "_blank"; wa.rel = "noopener"; wa.href = "https://wa.me/?text=" + encodeURIComponent(teks(x.n));
+    const ubah = s => { const l = x.s; x.s = s; simpan(); tampil(); return () => { x.s = l; simpan(); tampil(); }; };
+    wa.addEventListener("click", () => { if (!x.s) setTimeout(() => info(x.n + " ditandai sudah dikirim", ubah(Date.now())), 400); });
+    const cp = el("button", "line", "Salin pesan"); cp.type = "button"; cp.onclick = () => salin(teks(x.n), "Pesan tersalin");
+    const tg = el("button", "line", x.s ? "Tandai belum" : "Tandai sudah"); tg.type = "button"; tg.onclick = () => ubah(x.s ? 0 : Date.now());
+    const h = el("button", "del", "Hapus"); h.type = "button"; h.setAttribute("aria-label", "Hapus " + x.n);
+    h.onclick = () => { const i = list.indexOf(x); list.splice(i, 1); simpan(); tampil(); info(x.n + " dihapus", () => { list.splice(i, 0, x); simpan(); tampil(); }); };
+    r.append(wa, cp, tg, h); d.append(r); out.append(d);
   });
 }
-$("buat").onclick = buat;
-$("salinSemua").onclick = async e => {
-  if (!list.length) buat();
-  const t = list.map(n => n + "\n" + link(n)).join("\n\n");
-  try { await navigator.clipboard.writeText(t); e.target.textContent = "Tersalin ✓"; } catch (err) { e.target.textContent = "Gagal menyalin"; }
-  setTimeout(() => e.target.textContent = "Salin semua", 2000);
+$("tambah").onclick = () => {
+  const [b, g] = tambah($("names").value);
+  if (!b && !g) { info("Tulis nama tamunya dulu"); return; }
+  $("names").value = ""; set("tamu-nama", ""); simpan(); tampil();
+  info(b + " tamu ditambahkan" + (g ? ", " + g + " sudah ada" : ""));
 };
+document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { saring = b.dataset.f; document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x === b)); tampil(); });
+$("cari").oninput = tampil;
+$("msg").oninput = () => { set("tamu-pesan", $("msg").value); tampil(); };
+$("awal").onclick = () => { $("msg").value = DEF; set("tamu-pesan", DEF); tampil(); info("Pesan dikembalikan"); };
+$("salin").onclick = () => list.length ? salin("Nama\tStatus\tLink\n" + list.map(x => [x.n, x.s ? "Sudah" : "Belum", link(x.n)].join("\t")).join("\n"), "Daftar tersalin") : info("Daftar masih kosong");
+/* nama dari versi halaman sebelumnya */
+const dulu = get("tamu-nama"); if (dulu) { tambah(dulu); set("tamu-nama", ""); simpan(); }
+tampil();
 }
 </script>
 </body>

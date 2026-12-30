@@ -820,11 +820,13 @@ document.querySelectorAll(".chips button").forEach(c => c.addEventListener("clic
   const t = $("gPesan"); t.value = c.textContent; t.dispatchEvent(new Event("input", { bubbles: true })); t.focus();
 }));
 
+let terkirim = false;
 $("gbForm").addEventListener("submit", async e => {
   e.preventDefault();
   const nama = $("gNama").value.trim(), pesan = $("gPesan").value.trim();
   const hadir = (document.querySelector('input[name="hadir"]:checked') || {}).value || "Hadir";
   const note = $("gbNote");
+  if (nama && !pesan && terkirim) { note.textContent = "Ucapan Anda sudah terkirim. Jazakumullahu khairan."; return; }
   if (!nama || !pesan) { note.textContent = "Mohon isi nama dan ucapan terlebih dahulu."; return; }
   const rec = { nama: nama.slice(0, 60), pesan: pesan.slice(0, 500), hadir, aamiin: 0, ts: Date.now() };
   const id = rec.ts.toString(36) + Math.random().toString(36).slice(2, 7);
@@ -838,7 +840,7 @@ $("gbForm").addEventListener("submit", async e => {
     local.push({ id, ...rec });
     try { localStorage.setItem(LKEY, JSON.stringify(local.slice(-50))); } catch (err) {}
     note.textContent = "Koneksi bermasalah. Ucapan tampil di perangkat Anda dulu, silakan kirim ulang nanti.";
-  } else { note.textContent = "Jazakumullahu khairan, ucapan Anda telah terkirim."; }
+  } else { terkirim = true; note.textContent = "Jazakumullahu khairan, ucapan Anda telah terkirim."; }
   { const r = $("gKirim").getBoundingClientRect(); burst(r.left + r.width / 2, r.top, 14); }
   render();
   $("gPesan").value = ""; $("gKirim").disabled = false;
